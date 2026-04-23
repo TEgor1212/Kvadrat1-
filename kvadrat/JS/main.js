@@ -254,6 +254,22 @@ function handlePhoneInput(e) {
 // СОБЫТИЯ И ЗАПУСК
 // ==========================================
 
+// Удаляем анимации после их завершения
+function handleAnimationEnd(e) {
+    e.target.style.animation = 'none';
+}
+
+const header = document.querySelector('.header');
+const card = document.querySelector('.card');
+
+if (header) {
+    header.addEventListener('animationend', handleAnimationEnd);
+}
+
+if (card) {
+    card.addEventListener('animationend', handleAnimationEnd);
+}
+
 form.addEventListener('input', updatePrice);
 form.addEventListener('change', updatePrice);
 form.addEventListener('submit', handleSubmit);
