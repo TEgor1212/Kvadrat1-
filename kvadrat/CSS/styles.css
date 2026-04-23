@@ -491,6 +491,32 @@ input:focus { border-color: var(--primary); }
     display: block;
 }
 
+/* Статус зоны покрытия */
+.zone-status {
+    font-size: 13px;
+    padding: 8px 12px;
+    border-radius: 6px;
+    margin-top: 8px;
+    display: none;
+    font-weight: 500;
+}
+
+.zone-status.visible {
+    display: block;
+}
+
+.zone-status.in-zone {
+    background: #dcfce7;
+    color: #16a34a;
+    border: 1px solid #86efac;
+}
+
+.zone-status.out-of-zone {
+    background: #fee2e2;
+    color: #dc2626;
+    border: 1px solid #fca5a5;
+}
+
 /* Адаптив карты */
 @media (max-width: 480px) {
     .map-container {
