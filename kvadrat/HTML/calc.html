@@ -92,6 +92,9 @@
     >
     <span id="address-error" class="error-msg"></span>
     
+    <!-- Статус зоны -->
+    <div id="zone-status" class="zone-status"></div>
+    
     <!-- Карта -->
     <div id="map" class="map-container"></div>
     <span class="field-hint">📍 Кликните на карту, чтобы выбрать точку</span>
@@ -191,31 +194,9 @@
     <script type="module" src="../JS/loader.js"></script>
     <script type="module" src="../JS/calc.js"></script>
     <script type="module" src="../JS/main.js"></script>
+    <!-- Яндекс Карты API -->
+    <!-- Замените YOUR_API_KEY на ваш ключ, полученный в кабинете разработчика Яндекс -->
+    <!-- Для тестирования можно использовать без ключа, но с ограничениями -->
+    <script src="https://api-maps.yandex.ru/2.1/?apikey=YOUR_API_KEY&lang=ru_RU" type="text/javascript"></script>
 </body>
-<!-- Яндекс Карты API -->
-<!-- Замени 'YOUR_API_KEY' на свой ключ (можно тестировать без ключа) -->
-<script src="https://api-maps.yandex.ru/2.1/?apikey=YOUR_API_KEY&lang=ru_RU" type="text/javascript"></script>
-<script>
-    // Инициализация после загрузки API
-    window.initYandexMaps = function() {
-        if (typeof ymaps !== 'undefined') {
-            // Ждем загрузки DOM
-            if (document.readyState === 'loading') {
-                document.addEventListener('DOMContentLoaded', function() {
-                    if (typeof initMap === 'function') initMap();
-                });
-            } else {
-                if (typeof initMap === 'function') initMap();
-            }
-        }
-    };
-    
-    // Вызываем инициализацию
-    window.initYandexMaps();
-</script>
-<!-- Подключаем API Карт -->
-<script src="https://api-maps.yandex.ru/2.1/?apikey=ТВОЙ_КЛЮЧ&lang=ru_RU" type="text/javascript"></script>
-
-<!-- Твой скрипт (модуль) -->
-<script type="module" src="../JS/main.js"></script>
 </html>
